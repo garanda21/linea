@@ -1,0 +1,42 @@
+services:
+  linea-server:
+    depends_on:
+      asterisk:
+        condition: service_started
+    environment:
+      ARI_URL: http://asterisk:8088
+      ARI_USERNAME: linea
+      ARI_PASSWORD_FILE: /run/linea/ari
+    volumes:
+      - lab-key:/run/linea:ro
+    networks: [default, pbx]
+  lab-init:
+    image: alpine:3.23
+    network_mode: none
+    volumes:
+      - lab-key:/key
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        if [ ! -s /key/ari ]; then
+          umask 077
+          head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /key/new
+          chmod 0444 /key/new
+          mv /key/new /key/ari
+        fi
+  asterisk:
+    build: ./asterisk
+    depends_on:
+      lab-init:
+        condition: service_completed_successfully
+    networks: [pbx]
+    volumes:
+      - lab-key:/run/linea:ro
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+networks:
+  pbx:
+    internal: true
+volumes:
+  lab-key:

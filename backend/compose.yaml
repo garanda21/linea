@@ -1,0 +1,21 @@
+services:
+  linea-server:
+    image: ${LINEA_IMAGE:-linea-server:local}
+    build:
+      context: .
+      args:
+        CONFIGURATION: ${CONFIGURATION:-release}
+        JOBS: ${JOBS:-2}
+    ports:
+      - "127.0.0.1:${LINEA_PORT:-8080}:8080"
+    environment:
+      ARI_URL: ${ARI_URL:-}
+      ARI_USERNAME: ${ARI_USERNAME:-}
+      ARI_PASSWORD_FILE: ${ARI_PASSWORD_FILE:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

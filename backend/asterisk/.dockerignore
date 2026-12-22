@@ -1,0 +1,14 @@
+**
+!start.sh
+!http.conf
+!modules.conf
+!asterisk.conf
+!extensions.conf
+!logger.conf
+!stasis.conf
+!cdr.conf
+!cel.conf
+!features.conf
+!acl.conf
+!udptl.conf
+!websocket_client.conf

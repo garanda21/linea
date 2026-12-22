@@ -1,0 +1,50 @@
+name: Linea
+options:
+  developmentLanguage: es
+  deploymentTarget:
+    iOS: "27.0"
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+settings:
+  SWIFT_VERSION: "6.0"
+  TARGETED_DEVICE_FAMILY: "1"
+  GENERATE_INFOPLIST_FILE: YES
+  MARKETING_VERSION: "1.0"
+  CURRENT_PROJECT_VERSION: "1"
+targets:
+  Linea:
+    type: application
+    platform: iOS
+    sources: [Linea]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(LINEA_BUNDLE_ID)
+      ASSETCATALOG_COMPILER_APPICON_NAME: Linea
+      INFOPLIST_KEY_CFBundleDisplayName: Línea
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_NSMicrophoneUsageDescription: Línea necesita el micrófono para que te oigan durante las llamadas SIP.
+      INFOPLIST_KEY_NSLocalNetworkUsageDescription: Línea se conecta al servidor de voz de tu red doméstica.
+    info:
+      path: Linea/Info.plist
+      properties:
+        UIBackgroundModes: [audio, voip]
+    entitlements:
+      path: Linea/Linea.entitlements
+      properties:
+        aps-environment: development
+  LineaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: $(LINEA_BUNDLE_ID)Tests
+    dependencies:
+      - target: Linea
+schemes:
+  Linea:
+    build:
+      targets:
+        Linea: all
+    test:
+      targets: [LineaTests]

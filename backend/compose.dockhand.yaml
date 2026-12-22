@@ -1,0 +1,23 @@
+# Settings and passwords go in .env. Change the host path of apns.p8 if needed.
+# LAN and VPN only: do not forward router ports to this host.
+services:
+  asterisk:
+    image: garanda21/linea-asterisk:1.2.0
+    container_name: linea-asterisk
+    network_mode: host
+    env_file: .env
+    restart: unless-stopped
+
+  push:
+    image: garanda21/linea-push:1.2.0
+    container_name: linea-push
+    ports:
+      - "127.0.0.1:19090:8080"
+    env_file: .env
+    volumes:
+      - /opt/linea/apns.p8:/run/secrets/apns.p8:ro
+      - device:/data
+    restart: unless-stopped
+
+volumes:
+  device:

@@ -1,0 +1,21 @@
+# Asterisk with the O2 line. Run on the Docker host inside the home LAN.
+# No router port forwarding. Settings live in secrets/o2.env (root only, outside Git).
+name: linea-o2
+services:
+  asterisk-o2:
+    image: ${LINEA_O2_IMAGE:-linea-o2:local}
+    build: ./o2
+    # Host network so SIP and RTP leave from the LAN address without a second NAT.
+    network_mode: host
+    volumes:
+      - ${O2_ENV_FILE:-./secrets/o2.env}:/run/secrets/o2.env:ro
+    cap_drop: [ALL]
+    cap_add: [SETUID, SETGID, CHOWN]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+    restart: unless-stopped

@@ -1,0 +1,4 @@
+// Defaults for a fresh clone. Put your own values in Local.xcconfig, which Git ignores.
+LINEA_BUNDLE_ID = com.example.linea
+DEVELOPMENT_TEAM =
+#include? "Local.xcconfig"
