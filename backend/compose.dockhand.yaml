@@ -2,14 +2,14 @@
 # LAN and VPN only: do not forward router ports to this host.
 services:
   asterisk:
-    image: garanda21/linea-asterisk:1.2.0
+    image: garanda21/linea:asterisk-1.2.0
     container_name: linea-asterisk
     network_mode: host
     env_file: .env
     restart: unless-stopped
 
   push:
-    image: garanda21/linea-push:1.2.0
+    image: garanda21/linea:push-1.2.0
     container_name: linea-push
     ports:
       - "127.0.0.1:19090:8080"

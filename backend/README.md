@@ -26,8 +26,8 @@ The host needs free UDP ports 5070, 5080 and 10000–10100, and loopback port 19
 ### Building the images yourself
 
 ```sh
-docker build -t garanda21/linea-asterisk:1.2.0 ./o2
-docker build -t garanda21/linea-push:1.2.0 .
+docker build -t garanda21/linea:asterisk-1.2.0 ./o2
+docker build -t garanda21/linea:push-1.2.0 .
 ```
 
 The second one compiles Swift and takes several minutes. Add `--platform linux/amd64` to build on a Mac for an Intel host, and copy the result with `docker save IMAGE | gzip | ssh HOST 'gunzip | docker load'`.
