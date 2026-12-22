@@ -29,7 +29,9 @@ enum Server {
             try await app.execute()
         } catch {
             try? await app.asyncShutdown()
-            throw error
+            // Rethrowing from main would crash with a long backtrace that hides the reason.
+            FileHandle.standardError.write(Data("\(error)\n".utf8))
+            exit(1)
         }
         try await app.asyncShutdown()
     }
